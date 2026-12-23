@@ -1,0 +1,324 @@
+{
+  "$defs": {
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "frame": {
+          "minimum": 0,
+          "title": "Frame",
+          "type": "integer"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "t": {
+          "minimum": 0,
+          "title": "T",
+          "type": "number"
+        }
+      },
+      "required": [
+        "frame",
+        "t"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "ModelRun": {
+      "additionalProperties": false,
+      "properties": {
+        "cache_hit": {
+          "default": false,
+          "title": "Cache Hit",
+          "type": "boolean"
+        },
+        "cost_usd": {
+          "default": 0.0,
+          "title": "Cost Usd",
+          "type": "number"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "input_hashes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Input Hashes",
+          "type": "array"
+        },
+        "latency_s": {
+          "default": 0.0,
+          "title": "Latency S",
+          "type": "number"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Version"
+        },
+        "params": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "prompt_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Id"
+        },
+        "prompt_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Version"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "tokens_in": {
+          "default": 0,
+          "title": "Tokens In",
+          "type": "integer"
+        },
+        "tokens_out": {
+          "default": 0,
+          "title": "Tokens Out",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "created_at"
+      ],
+      "title": "ModelRun",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Editorial unit inside (or spanning cuts within) a shot; shots stay the technical unit. Frame indices are\nabsolute source frames at `rate`, like Shot.",
+  "properties": {
+    "asset_id": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "confidence": {
+      "default": 0.0,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "maxLength": 400,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "description_source": {
+      "default": "rules",
+      "enum": [
+        "l2_evidence",
+        "inherited_from_shot",
+        "rules"
+      ],
+      "title": "Description Source",
+      "type": "string"
+    },
+    "end_shot_id": {
+      "anyOf": [
+        {
+          "pattern": "^shot:[0-9a-f]{16}:[0-9]{6,}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "End Shot Id"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "kind": {
+      "enum": [
+        "reaction",
+        "gesture",
+        "camera_move",
+        "scenic_reveal",
+        "interaction",
+        "speech",
+        "action",
+        "establishing",
+        "other"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "moment_id": {
+      "pattern": "^moment:[0-9a-f]{16}:[0-9]{6,}:[0-9]{6,}:(rules|model|owner)$",
+      "title": "Moment Id",
+      "type": "string"
+    },
+    "parent_relation": {
+      "default": "within",
+      "enum": [
+        "within",
+        "spans_cut"
+      ],
+      "title": "Parent Relation",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/ModelRun"
+    },
+    "rate": {
+      "pattern": "^[0-9]+/[0-9]+$",
+      "title": "Rate",
+      "type": "string"
+    },
+    "recipe_version": {
+      "title": "Recipe Version",
+      "type": "string"
+    },
+    "salience": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Salience",
+      "type": "number"
+    },
+    "schema_version": {
+      "default": "1.1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "shot_id": {
+      "pattern": "^shot:[0-9a-f]{16}:[0-9]{6,}$",
+      "title": "Shot Id",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "rules",
+        "model",
+        "owner"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "src_in": {
+      "minimum": 0,
+      "title": "Src In",
+      "type": "integer"
+    },
+    "src_out": {
+      "title": "Src Out",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "moment_id",
+    "shot_id",
+    "asset_id",
+    "src_in",
+    "src_out",
+    "rate",
+    "kind",
+    "salience",
+    "source",
+    "provenance",
+    "recipe_version"
+  ],
+  "title": "Moment",
+  "type": "object"
+}

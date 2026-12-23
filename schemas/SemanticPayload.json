@@ -1,0 +1,178 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "actions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Actions",
+      "type": "array"
+    },
+    "composition": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Composition"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "emotional_beat": {
+      "anyOf": [
+        {
+          "enum": [
+            "calm",
+            "joyful",
+            "excited",
+            "tender",
+            "awe",
+            "curious",
+            "reflective",
+            "tired",
+            "tense",
+            "neutral"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Emotional Beat"
+    },
+    "emotional_reactions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Emotional Reactions",
+      "type": "array"
+    },
+    "evidence_frames": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Evidence Frames",
+      "type": "array"
+    },
+    "expression_visibility": {
+      "anyOf": [
+        {
+          "enum": [
+            "clear",
+            "partial",
+            "unknown",
+            "no_faces"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expression Visibility"
+    },
+    "expressions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Expressions",
+      "type": "array"
+    },
+    "flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Flags",
+      "type": "array"
+    },
+    "gestures": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Gestures",
+      "type": "array"
+    },
+    "interactions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Interactions",
+      "type": "array"
+    },
+    "kind": {
+      "const": "semantic",
+      "default": "semantic",
+      "title": "Kind",
+      "type": "string"
+    },
+    "location_candidate": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Location Candidate"
+    },
+    "location_evidence": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Location Evidence"
+    },
+    "narrative_relevance": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Narrative Relevance"
+    },
+    "schema_version": {
+      "default": "1.1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "subjects": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Subjects",
+      "type": "array"
+    }
+  },
+  "title": "SemanticPayload",
+  "type": "object"
+}

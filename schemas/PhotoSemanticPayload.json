@@ -1,0 +1,191 @@
+{
+  "additionalProperties": false,
+  "description": "photo_semantic@1 (Gemini on one 512 px metadata-free re-encode of the preview). Same NEVER rules as semantic@2;\nexpressions are dropped (and flagged) when the model says faces were not readable.",
+  "properties": {
+    "actions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Actions",
+      "type": "array"
+    },
+    "composition": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Composition"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "emotional_beat": {
+      "anyOf": [
+        {
+          "enum": [
+            "calm",
+            "joyful",
+            "excited",
+            "tender",
+            "awe",
+            "curious",
+            "reflective",
+            "tired",
+            "tense",
+            "neutral"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Emotional Beat"
+    },
+    "emotional_reactions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Emotional Reactions",
+      "type": "array"
+    },
+    "evidence_frames": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Evidence Frames",
+      "type": "array"
+    },
+    "expression_visibility": {
+      "anyOf": [
+        {
+          "enum": [
+            "clear",
+            "partial",
+            "unknown",
+            "no_faces"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expression Visibility"
+    },
+    "expressions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Expressions",
+      "type": "array"
+    },
+    "flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Flags",
+      "type": "array"
+    },
+    "gestures": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Gestures",
+      "type": "array"
+    },
+    "interactions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Interactions",
+      "type": "array"
+    },
+    "kind": {
+      "const": "photo_semantic",
+      "default": "photo_semantic",
+      "title": "Kind",
+      "type": "string"
+    },
+    "location_candidate": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Location Candidate"
+    },
+    "location_evidence": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Location Evidence"
+    },
+    "narrative_relevance": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Narrative Relevance"
+    },
+    "quality_notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quality Notes"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "subjects": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Subjects",
+      "type": "array"
+    }
+  },
+  "title": "PhotoSemanticPayload",
+  "type": "object"
+}

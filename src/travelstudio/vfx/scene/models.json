@@ -1,0 +1,23 @@
+{
+ "env": "~/.local/share/travelstudio-tools/envs/e2/bin/python",
+ "models": {
+  "facebook/sam2.1-hiera-small": {
+   "revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03",
+   "sha256": "0a4067b11ce1e23d5229203f11c718a823060d15a4b23fa2372a7d4b77cbbc60",
+   "size": 184305280,
+   "license": "apache-2.0"
+  },
+  "depth-anything/Depth-Anything-V2-Small-hf": {
+   "revision": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+   "sha256": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70",
+   "size": 99173660,
+   "license": "apache-2.0"
+  },
+  "facebook/sam2.1-hiera-large": {
+   "revision": "665f8e2ad61cf5f53d65644ff27c8ee525124610",
+   "sha256": "dc407dce21301fd94abb395c5099b4f2c455fdc8a8f261ac3d0ea6d4cd197230",
+   "size": 897897416,
+   "license": "apache-2.0"
+  }
+ }
+}

@@ -1,0 +1,360 @@
+{
+  "$defs": {
+    "EditMarker": {
+      "additionalProperties": false,
+      "description": "A named point on the timeline (exported to OTIO/FCPXML/Resolve markers).",
+      "properties": {
+        "label": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "moment_id": {
+          "anyOf": [
+            {
+              "pattern": "^moment:[0-9a-f]{16}:[0-9]{6,}:[0-9]{6,}:(rules|model|owner)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Moment Id"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "tl_frame": {
+          "minimum": 0,
+          "title": "Tl Frame",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tl_frame",
+        "label"
+      ],
+      "title": "EditMarker",
+      "type": "object"
+    },
+    "EditOverride": {
+      "additionalProperties": false,
+      "description": "An owner's explicit exception to an editorial guard (e.g. the audio-sync guard). The planner never emits one.",
+      "properties": {
+        "by": {
+          "const": "owner",
+          "title": "By",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "by",
+        "reason"
+      ],
+      "title": "EditOverride",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One event on one track. Source in/out are frame indices at the asset's nominal `src_rate` (exclusive out);\n`src_real_in/out` are the same points in REAL presentation seconds from the video's first frame (equal to\nframes/rate for constant-rate media, from real pts for VFR/slo-mo; see `editorial.conform.source_real_span`);\ntimeline in/out are frames at `tl_rate`. `speed` = source seconds per timeline second (1 for realtime;\nrecorded for frame-for-frame modes, e.g. 1000/1001 for 30 -> 29.97).\n\nClocks: `src_real_*` are on the VIDEO clock. `av_offset_s` = audio stream start - video stream start (probe,\nexact; 0 by default): an audio-clock time t (e.g. a whisper segment) is t + av_offset_s on the video clock.\nSync links: decisions sharing a `link_group` are one V event plus its A events from the same asset;\n`link_offset` is the A event's explicit signed timeline-frame offset from its V event's start (0 = straight cut,\n< 0 = J-cut audio leads, > 0 = L-cut), and the V event's own offset is 0.",
+  "properties": {
+    "asset_id": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "audio_role": {
+      "enum": [
+        "location",
+        "dialogue",
+        "music",
+        "muted"
+      ],
+      "title": "Audio Role",
+      "type": "string"
+    },
+    "audio_sync_required": {
+      "title": "Audio Sync Required",
+      "type": "boolean"
+    },
+    "av_offset_s": {
+      "default": "0",
+      "pattern": "^-?[0-9]+/[0-9]+$",
+      "title": "Av Offset S",
+      "type": "string"
+    },
+    "decision_source": {
+      "enum": [
+        "planner",
+        "owner"
+      ],
+      "title": "Decision Source",
+      "type": "string"
+    },
+    "edit_id": {
+      "pattern": "^edit:[A-Za-z0-9_.-]+:[VA][1-9][0-9]*:[0-9]{4,}$",
+      "title": "Edit Id",
+      "type": "string"
+    },
+    "framing_recipe_digest": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Framing Recipe Digest"
+    },
+    "framing_recipe_id": {
+      "anyOf": [
+        {
+          "enum": [
+            "blurred_fill@1",
+            "fill_frame@1",
+            "pillarbox@1",
+            "crop_reframe@1"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Framing Recipe Id"
+    },
+    "gain_db": {
+      "default": 0.0,
+      "maximum": 24,
+      "minimum": -96,
+      "title": "Gain Db",
+      "type": "number"
+    },
+    "link_group": {
+      "anyOf": [
+        {
+          "pattern": "^link:[A-Za-z0-9_.:-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Link Group"
+    },
+    "link_offset": {
+      "default": 0,
+      "title": "Link Offset",
+      "type": "integer"
+    },
+    "markers": {
+      "items": {
+        "$ref": "#/$defs/EditMarker"
+      },
+      "title": "Markers",
+      "type": "array"
+    },
+    "moment_id": {
+      "anyOf": [
+        {
+          "pattern": "^moment:[0-9a-f]{16}:[0-9]{6,}:[0-9]{6,}:(rules|model|owner)$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Moment Id"
+    },
+    "override": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EditOverride"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "photo_move_recipe_digest": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Photo Move Recipe Digest"
+    },
+    "photo_move_recipe_id": {
+      "anyOf": [
+        {
+          "pattern": "^photo_move(:[A-Za-z0-9_.-]+)?@[1-9][0-9]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Photo Move Recipe Id"
+    },
+    "rationale": {
+      "default": "",
+      "maxLength": 1000,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "seq": {
+      "minimum": 0,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "shot_id": {
+      "anyOf": [
+        {
+          "pattern": "^shot:[0-9a-f]{16}:[0-9]{6,}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Shot Id"
+    },
+    "speed": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9]+/[0-9]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Speed"
+    },
+    "src_in": {
+      "minimum": 0,
+      "title": "Src In",
+      "type": "integer"
+    },
+    "src_out": {
+      "title": "Src Out",
+      "type": "integer"
+    },
+    "src_rate": {
+      "pattern": "^[0-9]+/[0-9]+$",
+      "title": "Src Rate",
+      "type": "string"
+    },
+    "src_real_in": {
+      "pattern": "^[0-9]+/[0-9]+$",
+      "title": "Src Real In",
+      "type": "string"
+    },
+    "src_real_out": {
+      "pattern": "^[0-9]+/[0-9]+$",
+      "title": "Src Real Out",
+      "type": "string"
+    },
+    "timeline_id": {
+      "pattern": "^timeline:[A-Za-z0-9_.-]+$",
+      "title": "Timeline Id",
+      "type": "string"
+    },
+    "timing_mode": {
+      "default": "realtime",
+      "enum": [
+        "realtime",
+        "creative_conform",
+        "slow_motion"
+      ],
+      "title": "Timing Mode",
+      "type": "string"
+    },
+    "tl_in": {
+      "minimum": 0,
+      "title": "Tl In",
+      "type": "integer"
+    },
+    "tl_out": {
+      "title": "Tl Out",
+      "type": "integer"
+    },
+    "tl_rate": {
+      "default": "30000/1001",
+      "pattern": "^[0-9]+/[0-9]+$",
+      "title": "Tl Rate",
+      "type": "string"
+    },
+    "track": {
+      "pattern": "^[VA][1-9][0-9]*$",
+      "title": "Track",
+      "type": "string"
+    },
+    "transition_in": {
+      "default": "cut",
+      "pattern": "^(cut|dissolve:[1-9][0-9]*)$",
+      "title": "Transition In",
+      "type": "string"
+    },
+    "transition_out": {
+      "default": "cut",
+      "pattern": "^(cut|dissolve:[1-9][0-9]*)$",
+      "title": "Transition Out",
+      "type": "string"
+    }
+  },
+  "required": [
+    "edit_id",
+    "timeline_id",
+    "seq",
+    "track",
+    "asset_id",
+    "src_rate",
+    "src_in",
+    "src_out",
+    "src_real_in",
+    "src_real_out",
+    "tl_in",
+    "tl_out",
+    "audio_sync_required",
+    "audio_role",
+    "decision_source"
+  ],
+  "title": "EditDecision",
+  "type": "object"
+}

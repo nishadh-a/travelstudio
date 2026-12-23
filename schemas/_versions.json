@@ -1,0 +1,122 @@
+{
+  "Analysis": {
+    "digest": "c97709705ffc978dc79de9a4e2ec3d97841e8cf607b17a12c044abb00cdb14eb",
+    "version": "1.3.0"
+  },
+  "ColorInfo": {
+    "digest": "271071110cd7163ebb02e9cd195963e9bb8ce6e658792144bbe032746b6f5fa2",
+    "version": "1.0.0"
+  },
+  "CreativeRecipe": {
+    "digest": "08c0149b10b429cd20eeb3afcebbf39dd199389ee853b49e105fbfdb842112b4",
+    "version": "1.0.0"
+  },
+  "EditDecision": {
+    "digest": "7ab09cf3e2a1d6c167df3c492097a59332b667a7c794bbc43d7ecaea09007680",
+    "version": "1.0.0"
+  },
+  "EditMarker": {
+    "digest": "f6db7132645f819bd3b12efa89051b2c88cf904acffe9f5d8bf50fe7f462c508",
+    "version": "1.0.0"
+  },
+  "EditOverride": {
+    "digest": "440fc39b07c8b007ff32c75b8832cec8a947776acfe465571779fdddadf0c77a",
+    "version": "1.0.0"
+  },
+  "ErrorEvent": {
+    "digest": "73cb1583d76656db65d73e04c2fbd0eca1df6a9dd59f4e41210df8d81eac4922",
+    "version": "1.0.0"
+  },
+  "Evidence": {
+    "digest": "83d835009735f83df77aa761186be441b8fefb69c0a51c70e328a0306fdeb3bc",
+    "version": "1.0.0"
+  },
+  "FaceFrame": {
+    "digest": "9b8a1d3e62e5e6d880f6754965b5fa9c51ed1562bab0c24d1ad569677e3123da",
+    "version": "1.0.0"
+  },
+  "FacesPayload": {
+    "digest": "41a876b17d29665fb6d2326fbd4a4ff56422a0357e491e08a40ac4c586461323",
+    "version": "1.0.0"
+  },
+  "FramingRecipe": {
+    "digest": "bbe797a89d83b57056a9ecee80ce24454723f417843b69e859efbc465d4af947",
+    "version": "1.0.0"
+  },
+  "MediaAsset": {
+    "digest": "1a41ddd5f7ece0a642555f738f6c05bafc499c6602d1b0f0a18154bd7ed11c05",
+    "version": "1.0.0"
+  },
+  "ModelRun": {
+    "digest": "62b5a7d16ebfa2b3500d23870e036fe0669f7405fd01d81e8acdea217d446d1e",
+    "version": "1.0.0"
+  },
+  "Moment": {
+    "digest": "9f1637ff90fca5553bf7a70e99f74aa69d8ac5178213ffc6aa4e3db9442a68f8",
+    "version": "1.1.0"
+  },
+  "MotionSample": {
+    "digest": "4df4097518c4f98dfe176fa7f320403625aac42582c54811f11bde4e5d35efc2",
+    "version": "1.0.0"
+  },
+  "PhotoAnalysis": {
+    "digest": "98459bc6874120a4de5a41059c6101e31c6b960cdae895223484d125ce7d54c4",
+    "version": "1.0.0"
+  },
+  "PhotoSemanticPayload": {
+    "digest": "4865f60cbb3a3d184fa79a0c4fa430d836a087b014327fa3a848d743ee0be213",
+    "version": "1.0.0"
+  },
+  "ProxyRecord": {
+    "digest": "077798f201456545a8ae17d90779e5698ff6a920ff9262733c0f5e55c8809d20",
+    "version": "1.0.0"
+  },
+  "RenderSegment": {
+    "digest": "443dbd7a911b82ab6b82f54d0599f80f19281984683249a217c3534175d41159",
+    "version": "1.0.0"
+  },
+  "ReviewDecision": {
+    "digest": "196a0b6f5557ef7f886ad6e002d8ea411f73780b9f6cce0001407a73cad903c9",
+    "version": "1.0.0"
+  },
+  "SaliencePayload": {
+    "digest": "2b0c658ea8f086be62e12bf88abfe8a6046cfa63caf39d93f6e025e96110eef2",
+    "version": "1.0.0"
+  },
+  "SemanticPayload": {
+    "digest": "ce426d0f13d5ea1667eee811ff9e5bfcacdcf53a728dbb467d3f9e311be70272",
+    "version": "1.1.0"
+  },
+  "Shot": {
+    "digest": "b87c5c97ea12facdf22c60ee4dd841f23510d3b27b44c12d6bb889410eb9f5c0",
+    "version": "1.0.0"
+  },
+  "ShotRelationship": {
+    "digest": "e1d2b8813d7327fafc02d570ed4ef774007ffd69520e07c9a5ffb65f0ec00155",
+    "version": "1.0.0"
+  },
+  "SpeechPayload": {
+    "digest": "3a69c4f00b95a6da365a0c69e317165b12918201acdebd71c5088559ee4121f7",
+    "version": "1.1.0"
+  },
+  "SpeechSegment": {
+    "digest": "a02c21f6c1eb871f94101778bfaf00eba3edd76f7976beb5953e9292db383a1a",
+    "version": "1.0.0"
+  },
+  "StreamInfo": {
+    "digest": "1cfffcdad4ef2c048cfe7d8c964d9d4db1c7776df719ac0ded9d1704ee955015",
+    "version": "1.0.0"
+  },
+  "TechnicalPayload": {
+    "digest": "d7780edd59f975a16498b3d477a9256b7c2a9ce70a4e51a232e11e03951f6e49",
+    "version": "1.0.0"
+  },
+  "TimeInfo": {
+    "digest": "6859c04f957c667d83a890f29e089a8d6f527085e2eeb3189a076b5a990cc27f",
+    "version": "1.0.0"
+  },
+  "Timeline": {
+    "digest": "5bff8243ff2e672a9f6449dd63444f568cf0720b50e36b09c1ceda0d8152691c",
+    "version": "1.0.0"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "description": "An owner's explicit exception to an editorial guard (e.g. the audio-sync guard). The planner never emits one.",
+  "properties": {
+    "by": {
+      "const": "owner",
+      "title": "By",
+      "type": "string"
+    },
+    "reason": {
+      "maxLength": 400,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "by",
+    "reason"
+  ],
+  "title": "EditOverride",
+  "type": "object"
+}

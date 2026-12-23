@@ -1,0 +1,50 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "frame": {
+      "minimum": 0,
+      "title": "Frame",
+      "type": "integer"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Note"
+    },
+    "ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ref"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "t": {
+      "minimum": 0,
+      "title": "T",
+      "type": "number"
+    }
+  },
+  "required": [
+    "frame",
+    "t"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

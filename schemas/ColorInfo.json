@@ -1,0 +1,112 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "ambiguity_flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Ambiguity Flags",
+      "type": "array"
+    },
+    "bit_depth": {
+      "default": 8,
+      "title": "Bit Depth",
+      "type": "integer"
+    },
+    "classification": {
+      "title": "Classification",
+      "type": "string"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "hdr_format": {
+      "default": "unknown",
+      "enum": [
+        "sdr",
+        "hlg",
+        "pq",
+        "dolby_vision_p8_hlg",
+        "unknown"
+      ],
+      "title": "Hdr Format",
+      "type": "string"
+    },
+    "log_profile": {
+      "default": "unknown",
+      "enum": [
+        "none",
+        "dlog_m",
+        "clog",
+        "unknown"
+      ],
+      "title": "Log Profile",
+      "type": "string"
+    },
+    "matrix": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Matrix"
+    },
+    "method": {
+      "title": "Method",
+      "type": "string"
+    },
+    "primaries": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Primaries"
+    },
+    "range": {
+      "default": "unknown",
+      "enum": [
+        "full",
+        "limited",
+        "unknown"
+      ],
+      "title": "Range",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "transfer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Transfer"
+    }
+  },
+  "required": [
+    "classification",
+    "confidence",
+    "method"
+  ],
+  "title": "ColorInfo",
+  "type": "object"
+}

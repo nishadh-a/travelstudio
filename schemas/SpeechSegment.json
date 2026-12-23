@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "avg_logprob": {
+      "title": "Avg Logprob",
+      "type": "number"
+    },
+    "end": {
+      "title": "End",
+      "type": "number"
+    },
+    "no_speech_prob": {
+      "title": "No Speech Prob",
+      "type": "number"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "start": {
+      "title": "Start",
+      "type": "number"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "start",
+    "end",
+    "text",
+    "avg_logprob",
+    "no_speech_prob"
+  ],
+  "title": "SpeechSegment",
+  "type": "object"
+}

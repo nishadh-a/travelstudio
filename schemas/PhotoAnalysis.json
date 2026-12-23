@@ -1,0 +1,248 @@
+{
+  "additionalProperties": false,
+  "description": "Local (no cloud) photo analysis, measured on the non-destructive 1024 px sRGB preview (M3 T3b, photo_local@1).\nFaces are presence/count/size only (YuNet), never identity. Composition values are normalised to the preview:\nx/y in 0..1 from the top-left. `horizon_tilt_deg` is the length-weighted median angle of near-horizontal lines\n(image coordinates, positive = the line rises to the right), None when no line was found. Group/cluster/best\nfields are assigned in a second pass over all photos (same-day pHash groups, Hamming <= 6).",
+  "properties": {
+    "best_in_group": {
+      "title": "Best In Group",
+      "type": "boolean"
+    },
+    "burst_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Burst Count"
+    },
+    "clip_high_pct": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Clip High Pct",
+      "type": "number"
+    },
+    "clip_low_pct": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Clip Low Pct",
+      "type": "number"
+    },
+    "country": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Country"
+    },
+    "day": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Day"
+    },
+    "dup_group": {
+      "title": "Dup Group",
+      "type": "string"
+    },
+    "dup_group_size": {
+      "minimum": 1,
+      "title": "Dup Group Size",
+      "type": "integer"
+    },
+    "exposure_mean": {
+      "title": "Exposure Mean",
+      "type": "number"
+    },
+    "face_count": {
+      "minimum": 0,
+      "title": "Face Count",
+      "type": "integer"
+    },
+    "face_largest_area_pct": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Face Largest Area Pct",
+      "type": "number"
+    },
+    "face_max_score": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Face Max Score",
+      "type": "number"
+    },
+    "face_status": {
+      "enum": [
+        "none",
+        "present",
+        "uncertain"
+      ],
+      "title": "Face Status",
+      "type": "string"
+    },
+    "horizon_tilt_deg": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Horizon Tilt Deg"
+    },
+    "kind": {
+      "const": "photo",
+      "default": "photo",
+      "title": "Kind",
+      "type": "string"
+    },
+    "live_photo": {
+      "default": false,
+      "title": "Live Photo",
+      "type": "boolean"
+    },
+    "noise": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Noise"
+    },
+    "phash": {
+      "pattern": "^[0-9a-f]{16}$",
+      "title": "Phash",
+      "type": "string"
+    },
+    "preview_height": {
+      "minimum": 1,
+      "title": "Preview Height",
+      "type": "integer"
+    },
+    "preview_sha256": {
+      "title": "Preview Sha256",
+      "type": "string"
+    },
+    "preview_source": {
+      "enum": [
+        "jpg_from_raw",
+        "preview_image",
+        "sips",
+        "pil"
+      ],
+      "title": "Preview Source",
+      "type": "string"
+    },
+    "preview_width": {
+      "minimum": 1,
+      "title": "Preview Width",
+      "type": "integer"
+    },
+    "quality": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Quality",
+      "type": "number"
+    },
+    "saliency_x": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Saliency X",
+      "type": "number"
+    },
+    "saliency_y": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Saliency Y",
+      "type": "number"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sharpness": {
+      "title": "Sharpness",
+      "type": "number"
+    },
+    "subject_size": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Subject Size",
+      "type": "number"
+    },
+    "thirds_distance": {
+      "minimum": 0,
+      "title": "Thirds Distance",
+      "type": "number"
+    },
+    "time_cluster": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Time Cluster"
+    },
+    "unusable_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unusable Reasons",
+      "type": "array"
+    },
+    "usable": {
+      "title": "Usable",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "preview_sha256",
+    "preview_source",
+    "preview_width",
+    "preview_height",
+    "sharpness",
+    "exposure_mean",
+    "clip_low_pct",
+    "clip_high_pct",
+    "face_status",
+    "face_count",
+    "face_largest_area_pct",
+    "face_max_score",
+    "saliency_x",
+    "saliency_y",
+    "thirds_distance",
+    "subject_size",
+    "phash",
+    "quality",
+    "usable",
+    "dup_group",
+    "dup_group_size",
+    "best_in_group"
+  ],
+  "title": "PhotoAnalysis",
+  "type": "object"
+}

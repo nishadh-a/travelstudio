@@ -1,0 +1,211 @@
+{
+  "$defs": {
+    "MotionSample": {
+      "additionalProperties": false,
+      "properties": {
+        "dx": {
+          "title": "Dx",
+          "type": "number"
+        },
+        "dy": {
+          "title": "Dy",
+          "type": "number"
+        },
+        "frame": {
+          "minimum": 0,
+          "title": "Frame",
+          "type": "integer"
+        },
+        "mag": {
+          "title": "Mag",
+          "type": "number"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame",
+        "dx",
+        "dy",
+        "mag"
+      ],
+      "title": "MotionSample",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "audio_envelope": {
+      "items": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Audio Envelope",
+      "type": "array"
+    },
+    "clip_high_pct": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clip High Pct"
+    },
+    "clip_low_pct": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clip Low Pct"
+    },
+    "exposure_mean": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Exposure Mean"
+    },
+    "has_audio": {
+      "title": "Has Audio",
+      "type": "boolean"
+    },
+    "kind": {
+      "const": "technical",
+      "default": "technical",
+      "title": "Kind",
+      "type": "string"
+    },
+    "loudness_lufs": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Loudness Lufs"
+    },
+    "motion": {
+      "items": {
+        "$ref": "#/$defs/MotionSample"
+      },
+      "title": "Motion",
+      "type": "array"
+    },
+    "motion_mean": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Motion Mean"
+    },
+    "noise": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Noise"
+    },
+    "rms_db": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rms Db"
+    },
+    "sample_frames": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Sample Frames",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "shake": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Shake"
+    },
+    "sharpness": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sharpness"
+    },
+    "silence_pct": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Silence Pct"
+    }
+  },
+  "required": [
+    "sample_frames",
+    "has_audio"
+  ],
+  "title": "TechnicalPayload",
+  "type": "object"
+}

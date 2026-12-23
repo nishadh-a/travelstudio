@@ -1,0 +1,35 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "dx": {
+      "title": "Dx",
+      "type": "number"
+    },
+    "dy": {
+      "title": "Dy",
+      "type": "number"
+    },
+    "frame": {
+      "minimum": 0,
+      "title": "Frame",
+      "type": "integer"
+    },
+    "mag": {
+      "title": "Mag",
+      "type": "number"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "frame",
+    "dx",
+    "dy",
+    "mag"
+  ],
+  "title": "MotionSample",
+  "type": "object"
+}

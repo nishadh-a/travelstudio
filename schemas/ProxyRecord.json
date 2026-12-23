@@ -1,0 +1,106 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "checks": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Checks",
+      "type": "object"
+    },
+    "frame_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Frame Count"
+    },
+    "method": {
+      "enum": [
+        "lrf_reuse",
+        "generated"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Path"
+    },
+    "recipe_version": {
+      "title": "Recipe Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_asset_id": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Asset Id"
+    },
+    "transform": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Transform"
+    }
+  },
+  "required": [
+    "asset_id",
+    "method",
+    "recipe_version"
+  ],
+  "title": "ProxyRecord",
+  "type": "object"
+}

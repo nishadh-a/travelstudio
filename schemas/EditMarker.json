@@ -1,0 +1,41 @@
+{
+  "additionalProperties": false,
+  "description": "A named point on the timeline (exported to OTIO/FCPXML/Resolve markers).",
+  "properties": {
+    "label": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Label",
+      "type": "string"
+    },
+    "moment_id": {
+      "anyOf": [
+        {
+          "pattern": "^moment:[0-9a-f]{16}:[0-9]{6,}:[0-9]{6,}:(rules|model|owner)$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Moment Id"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tl_frame": {
+      "minimum": 0,
+      "title": "Tl Frame",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "tl_frame",
+    "label"
+  ],
+  "title": "EditMarker",
+  "type": "object"
+}

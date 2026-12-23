@@ -1,0 +1,65 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "boundary_method": {
+      "enum": [
+        "scdet",
+        "pyscenedetect",
+        "merged",
+        "whole_clip"
+      ],
+      "title": "Boundary Method",
+      "type": "string"
+    },
+    "index": {
+      "minimum": 0,
+      "title": "Index",
+      "type": "integer"
+    },
+    "rate": {
+      "pattern": "^[0-9]+/[0-9]+$",
+      "title": "Rate",
+      "type": "string"
+    },
+    "recipe_version": {
+      "title": "Recipe Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "shot_id": {
+      "pattern": "^shot:[0-9a-f]{16}:[0-9]{6,}$",
+      "title": "Shot Id",
+      "type": "string"
+    },
+    "src_in": {
+      "minimum": 0,
+      "title": "Src In",
+      "type": "integer"
+    },
+    "src_out": {
+      "title": "Src Out",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "shot_id",
+    "asset_id",
+    "index",
+    "src_in",
+    "src_out",
+    "rate",
+    "boundary_method",
+    "recipe_version"
+  ],
+  "title": "Shot",
+  "type": "object"
+}

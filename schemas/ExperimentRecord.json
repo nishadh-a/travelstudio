@@ -1,0 +1,256 @@
+{
+  "$defs": {
+    "Approval": {
+      "properties": {
+        "assets": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FileRef"
+              },
+              {
+                "$ref": "#/$defs/DirRef"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Assets",
+          "type": "array"
+        },
+        "at": {
+          "title": "At",
+          "type": "string"
+        },
+        "by": {
+          "default": "owner",
+          "title": "By",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "approve_a",
+            "approve_b",
+            "reject_both",
+            "targeted_correction",
+            "approve_full_assembly",
+            "approve_final"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "kind": {
+          "const": "approval",
+          "default": "approval",
+          "title": "Kind",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "decision",
+        "assets"
+      ],
+      "title": "Approval",
+      "type": "object"
+    },
+    "DirRef": {
+      "properties": {
+        "digest": {
+          "title": "Digest",
+          "type": "string"
+        },
+        "files": {
+          "title": "Files",
+          "type": "integer"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "pattern": {
+          "default": "*.png",
+          "title": "Pattern",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "files",
+        "digest"
+      ],
+      "title": "DirRef",
+      "type": "object"
+    },
+    "FileRef": {
+      "properties": {
+        "bytes": {
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "role": {
+          "default": "",
+          "title": "Role",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "bytes"
+      ],
+      "title": "FileRef",
+      "type": "object"
+    },
+    "SourceRef": {
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "fps": {
+          "default": "30000/1001",
+          "title": "Fps",
+          "type": "string"
+        },
+        "in_frame": {
+          "title": "In Frame",
+          "type": "integer"
+        },
+        "out_frame": {
+          "title": "Out Frame",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "in_frame",
+        "out_frame"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "brief_version": {
+      "default": "",
+      "title": "Brief Version",
+      "type": "string"
+    },
+    "candidate": {
+      "default": "",
+      "title": "Candidate",
+      "type": "string"
+    },
+    "cloud_calls": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Cloud Calls",
+      "type": "array"
+    },
+    "evaluations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evaluations",
+      "type": "array"
+    },
+    "experiment_id": {
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "human": {
+      "items": {
+        "$ref": "#/$defs/Approval"
+      },
+      "title": "Human",
+      "type": "array"
+    },
+    "kind": {
+      "const": "experiment",
+      "default": "experiment",
+      "title": "Kind",
+      "type": "string"
+    },
+    "known_defects": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Known Defects",
+      "type": "array"
+    },
+    "method": {
+      "default": "",
+      "title": "Method",
+      "type": "string"
+    },
+    "reel": {
+      "title": "Reel",
+      "type": "string"
+    },
+    "renders": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Renders",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceRef"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "status": {
+      "default": "draft",
+      "enum": [
+        "draft",
+        "prototyping",
+        "in_review",
+        "approved",
+        "rejected",
+        "final"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "versions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Versions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "reel",
+    "experiment_id"
+  ],
+  "title": "ExperimentRecord",
+  "type": "object"
+}

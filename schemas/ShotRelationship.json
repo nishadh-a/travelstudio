@@ -1,0 +1,82 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "a": {
+      "title": "A",
+      "type": "string"
+    },
+    "b": {
+      "title": "B",
+      "type": "string"
+    },
+    "directional": {
+      "title": "Directional",
+      "type": "boolean"
+    },
+    "evidence": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Evidence",
+      "type": "object"
+    },
+    "kind": {
+      "enum": [
+        "visual_similarity",
+        "motion_compat",
+        "subject_continuity",
+        "chrono_continuity",
+        "emotional_progression",
+        "transition_suitability"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "method": {
+      "title": "Method",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "score": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Score",
+      "type": "number"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "a",
+    "b",
+    "kind",
+    "score",
+    "directional",
+    "method",
+    "version"
+  ],
+  "title": "ShotRelationship",
+  "type": "object"
+}

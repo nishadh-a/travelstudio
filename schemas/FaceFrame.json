@@ -1,0 +1,57 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "checked": {
+      "title": "Checked",
+      "type": "boolean"
+    },
+    "count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Count",
+      "type": "integer"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error"
+    },
+    "frame": {
+      "minimum": 0,
+      "title": "Frame",
+      "type": "integer"
+    },
+    "largest_area_pct": {
+      "default": 0.0,
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Largest Area Pct",
+      "type": "number"
+    },
+    "max_score": {
+      "default": 0.0,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Max Score",
+      "type": "number"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "frame",
+    "checked"
+  ],
+  "title": "FaceFrame",
+  "type": "object"
+}

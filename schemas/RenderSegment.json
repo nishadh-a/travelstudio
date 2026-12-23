@@ -1,0 +1,72 @@
+{
+  "additionalProperties": false,
+  "description": "A content-addressed render-cache row: same inputs => same key => the finished file is reused.",
+  "properties": {
+    "edit_id": {
+      "title": "Edit Id",
+      "type": "string"
+    },
+    "fps": {
+      "pattern": "^[0-9]+/[0-9]+$",
+      "title": "Fps",
+      "type": "string"
+    },
+    "frames": {
+      "minimum": 1,
+      "title": "Frames",
+      "type": "integer"
+    },
+    "inputs": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Inputs",
+      "type": "object"
+    },
+    "path": {
+      "title": "Path",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "segment_key": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Segment Key",
+      "type": "string"
+    },
+    "timeline_id": {
+      "pattern": "^timeline:[A-Za-z0-9_.-]+$",
+      "title": "Timeline Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "segment_key",
+    "timeline_id",
+    "edit_id",
+    "frames",
+    "fps",
+    "path"
+  ],
+  "title": "RenderSegment",
+  "type": "object"
+}

@@ -1,0 +1,705 @@
+{
+  "$defs": {
+    "AssetKind": {
+      "enum": [
+        "video",
+        "photo",
+        "audio",
+        "sidecar",
+        "animation",
+        "unknown"
+      ],
+      "title": "AssetKind",
+      "type": "string"
+    },
+    "AssetStatus": {
+      "enum": [
+        "ok",
+        "excluded",
+        "error",
+        "offline"
+      ],
+      "title": "AssetStatus",
+      "type": "string"
+    },
+    "ColorInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "ambiguity_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ambiguity Flags",
+          "type": "array"
+        },
+        "bit_depth": {
+          "default": 8,
+          "title": "Bit Depth",
+          "type": "integer"
+        },
+        "classification": {
+          "title": "Classification",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "hdr_format": {
+          "default": "unknown",
+          "enum": [
+            "sdr",
+            "hlg",
+            "pq",
+            "dolby_vision_p8_hlg",
+            "unknown"
+          ],
+          "title": "Hdr Format",
+          "type": "string"
+        },
+        "log_profile": {
+          "default": "unknown",
+          "enum": [
+            "none",
+            "dlog_m",
+            "clog",
+            "unknown"
+          ],
+          "title": "Log Profile",
+          "type": "string"
+        },
+        "matrix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Matrix"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "primaries": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Primaries"
+        },
+        "range": {
+          "default": "unknown",
+          "enum": [
+            "full",
+            "limited",
+            "unknown"
+          ],
+          "title": "Range",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "transfer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Transfer"
+        }
+      },
+      "required": [
+        "classification",
+        "confidence",
+        "method"
+      ],
+      "title": "ColorInfo",
+      "type": "object"
+    },
+    "Device": {
+      "enum": [
+        "dji_pocket3",
+        "iphone",
+        "canon_r7",
+        "meta_glasses",
+        "unknown"
+      ],
+      "title": "Device",
+      "type": "string"
+    },
+    "StreamInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "attached_pic": {
+          "default": false,
+          "title": "Attached Pic",
+          "type": "boolean"
+        },
+        "avg_rate": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]+/[0-9]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Avg Rate"
+        },
+        "channels": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channels"
+        },
+        "codec_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Codec Name"
+        },
+        "codec_type": {
+          "title": "Codec Type",
+          "type": "string"
+        },
+        "color_primaries": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color Primaries"
+        },
+        "color_range": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color Range"
+        },
+        "color_space": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color Space"
+        },
+        "color_transfer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color Transfer"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration"
+        },
+        "dv_profile": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dv Profile"
+        },
+        "frame_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frame Count"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height"
+        },
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "pix_fmt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pix Fmt"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]+/[0-9]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rate"
+        },
+        "rotation": {
+          "default": 0,
+          "title": "Rotation",
+          "type": "integer"
+        },
+        "sample_rate": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Rate"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        }
+      },
+      "required": [
+        "index",
+        "codec_type"
+      ],
+      "title": "StreamInfo",
+      "type": "object"
+    },
+    "TimeInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "applied": {
+          "default": false,
+          "title": "Applied",
+          "type": "boolean"
+        },
+        "clock_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clock Group"
+        },
+        "corrected_utc": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Corrected Utc"
+        },
+        "needs_owner_confirmation": {
+          "default": false,
+          "title": "Needs Owner Confirmation",
+          "type": "boolean"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "offset_confidence": {
+          "default": 0.0,
+          "title": "Offset Confidence",
+          "type": "number"
+        },
+        "offset_method": {
+          "default": "none",
+          "enum": [
+            "none",
+            "sequence_continuity_lower_bound",
+            "cross_camera_match",
+            "owner"
+          ],
+          "title": "Offset Method",
+          "type": "string"
+        },
+        "offset_seconds": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offset Seconds"
+        },
+        "original_local": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Local"
+        },
+        "original_source": {
+          "default": "none",
+          "title": "Original Source",
+          "type": "string"
+        },
+        "original_tz": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Tz"
+        },
+        "raw": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Raw",
+          "type": "object"
+        },
+        "schema_version": {
+          "default": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sequence": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sequence"
+        }
+      },
+      "title": "TimeInfo",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "color": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ColorInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "device": {
+      "$ref": "#/$defs/Device",
+      "default": "unknown"
+    },
+    "display_height": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Display Height"
+    },
+    "display_width": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Display Width"
+    },
+    "duration": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duration"
+    },
+    "errors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+    },
+    "flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Flags",
+      "type": "array"
+    },
+    "format": {
+      "title": "Format",
+      "type": "string"
+    },
+    "frame_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Frame Count"
+    },
+    "height": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Height"
+    },
+    "kind": {
+      "$ref": "#/$defs/AssetKind"
+    },
+    "paths": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Paths",
+      "type": "array"
+    },
+    "rate": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9]+/[0-9]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rate"
+    },
+    "rotation": {
+      "default": 0,
+      "title": "Rotation",
+      "type": "integer"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sidecar_of": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sidecar Of"
+    },
+    "sidecars": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Sidecars",
+      "type": "array"
+    },
+    "size": {
+      "title": "Size",
+      "type": "integer"
+    },
+    "status": {
+      "$ref": "#/$defs/AssetStatus",
+      "default": "ok"
+    },
+    "status_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status Reason"
+    },
+    "streams": {
+      "items": {
+        "$ref": "#/$defs/StreamInfo"
+      },
+      "title": "Streams",
+      "type": "array"
+    },
+    "time": {
+      "$ref": "#/$defs/TimeInfo"
+    },
+    "vfr": {
+      "default": false,
+      "title": "Vfr",
+      "type": "boolean"
+    },
+    "width": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Width"
+    }
+  },
+  "required": [
+    "asset_id",
+    "paths",
+    "size",
+    "kind",
+    "format"
+  ],
+  "title": "MediaAsset",
+  "type": "object"
+}

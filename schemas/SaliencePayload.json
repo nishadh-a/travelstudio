@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "action_reaction": {
+      "title": "Action Reaction",
+      "type": "boolean"
+    },
+    "candidate_frames": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Candidate Frames",
+      "type": "array"
+    },
+    "kind": {
+      "const": "salience",
+      "default": "salience",
+      "title": "Kind",
+      "type": "string"
+    },
+    "l2_eligible": {
+      "title": "L2 Eligible",
+      "type": "boolean"
+    },
+    "reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scores": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Scores",
+      "type": "array"
+    }
+  },
+  "required": [
+    "candidate_frames",
+    "scores",
+    "action_reaction",
+    "l2_eligible"
+  ],
+  "title": "SaliencePayload",
+  "type": "object"
+}
